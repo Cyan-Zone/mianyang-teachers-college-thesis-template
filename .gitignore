@@ -1,0 +1,38 @@
+# LaTeX 编译中间产物
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.xdv
+*.nav
+*.snm
+*.vrb
+*.lof
+*.lot
+*.idx
+*.ilg
+*.ind
+
+# 备份文件
+*.bak
+*~
+~$*
+
+# 编辑器
+.vscode/
+.idea/
+
+# AI 工作流目录（与模板仓库无关）
+.spec-workflow/
+
+# 系统文件
+Thumbs.db
+.DS_Store
