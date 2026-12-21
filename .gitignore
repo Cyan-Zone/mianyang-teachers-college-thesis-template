@@ -36,3 +36,8 @@
 # 系统文件
 Thumbs.db
 .DS_Store
+
+# 原始参考资料（本地留存，不提交）
+附件*
+_*_attachment*/
+_tmp*/

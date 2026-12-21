@@ -1,14 +1,29 @@
 # 绵阳师范学院本科毕业设计（论文）LaTeX 模板
 
-Mianyang Teachers' College (MTC) undergraduate thesis LaTeX template, based on the official *Format Specification for Undergraduate Graduation Design (Thesis) — Science and Engineering (2026 Revision)*.
+Mianyang Teachers' College (MTC) undergraduate thesis LaTeX template.
 
-依据绵阳师范学院《理工科本科毕业设计（论文）格式规范（2026 修订版）》编制的非官方 LaTeX 模板，供有 LaTeX 排版需求的同学使用。**提交前请以学校教务处发布的最新官方文件为准。**
+依据绵阳师范学院官方格式规范编制的非官方 LaTeX 模板，供有 LaTeX 排版需求的同学使用。**提交前请以学校教务处发布的最新官方文件为准。**
 
-> ⚠️ 本模板由智能制造学院 2024 级同学制作并开源，严格对照学校 2026 修订版格式规范编制。学校后续如有更新，请以官方 Word 模板为准；如发现模板有偏差或可改进之处，欢迎提 Issue 或 PR 反馈。
+> ⚠️ 本模板由智能制造学院 2024 级同学制作并开源，严格对照学校 2027 届论文模板要求编制。学校后续如有更新，请以官方 Word 模板为准；如发现模板有偏差或可改进之处，欢迎提 Issue 或 PR 反馈。
 
-## 效果预览
+## 学科入口
 
-编译效果见 [main.pdf](main.pdf)。
+仓库按学科方向分为两个子目录，请根据你的专业选择：
+
+| 学科方向 | 模板入口 | 官方 Word 模板 |
+| ------- | -------- | -------------- |
+| 理工科 | [理工科/main.tex](理工科/main.tex) | [理工科/word-template/](理工科/word-template/) |
+| 文科 · 艺术类 | 🔧 即将上线 | [文科艺术类/word-template/](文科艺术类/word-template/) |
+
+文科艺术类模板正在制作中，欢迎 Star 关注更新 🌟。
+
+---
+
+## 理工科模板使用说明
+
+### 效果预览
+
+编译效果见 [main.pdf](理工科/main.pdf)。
 
 ## 运行环境
 
@@ -25,7 +40,7 @@ Mianyang Teachers' College (MTC) undergraduate thesis LaTeX template, based on t
 - **Windows**：宋体、黑体、楷体、Times New Roman 均为系统自带，开箱即用。
 - **Linux**（Ubuntu / Debian / Arch 等）：安装 `fandol`（思源黑体/宋体）或 `noto-fonts-cjk` 提供中文字体；西文字体可用 TeX Live 自带的 `TeX Gyre Termes` 替代 Times New Roman，若 `\setmainfont{Times New Roman}` 报错，请改为 `\setmainfont{TeX Gyre Termes}`。
 - **macOS**：系统默认无 SimSun / SimHei / KaiTi 这三个 PostScript 字体名，建议安装 Windows 字体包（`ttf-sim` 系列）或手动替换 `main.tex` 中的字体名为 macOS 对应字体（如 `Songti SC`、`Heiti SC`、`Kaiti SC`）。
-- **Overleaf**：Overleaf 环境下找不到 Times New Roman，**需将 [main.tex 第 14 行](main.tex#L14) 的 `\setmainfont{Times New Roman}` 改为 `\setmainfont{TeX Gyre Termes}`**，否则编译报错。
+- **Overleaf**：Overleaf 环境下找不到 Times New Roman，**需将 [main.tex 第 14 行](理工科/main.tex#L14) 的 `\setmainfont{Times New Roman}` 改为 `\setmainfont{TeX Gyre Termes}`**，否则编译报错。
 
 ### 推荐工具
 
@@ -36,14 +51,17 @@ Mianyang Teachers' College (MTC) undergraduate thesis LaTeX template, based on t
 
 ### 编译
 
+在 `理工科/` 目录下执行：
+
 ```bash
+cd 理工科
 xelatex main.tex
 xelatex main.tex   # 再编译一遍以生成目录和交叉引用
 ```
 
 ### 编写论文
 
-打开 [main.tex](main.tex)，按注释提示替换以下内容：
+打开 [main.tex](理工科/main.tex)，按注释提示替换以下内容：
 
 1. **封面**：题目、学院、专业、姓名、学号、指导教师、论文工作时间
 2. **原创性声明 / 使用授权声明**：打印后手写签名
@@ -52,19 +70,25 @@ xelatex main.tex   # 再编译一遍以生成目录和交叉引用
 5. **参考文献**：在 `thebibliography` 环境中按规范格式录入
 6. **结论、致谢、附录**：替换示例文字
 
-图片请放入 `figures/` 目录，使用 `\includegraphics{文件名}` 引用（无需写扩展名）。
+图片请放入 `理工科/figures/` 目录，使用 `\includegraphics{文件名}` 引用（无需写扩展名）。
 
 ## 目录结构
 
 ```
-├── main.tex                  # LaTeX 模板源文件（含格式说明注释）
-├── main.pdf                  # 编译效果预览
-├── figures/                  # 图片目录
-├── word-template/             # 学校官方 Word 模板（理工科，2026 年修订）
-└── docs/
-    ├── 格式规范-理工科-2026修订版.md   # 格式规范的 Markdown 整理稿
-    ├── LaTeX速查手册.md               # 常用 LaTeX 命令速查
-    └── 绵阳师范学院论文LaTeX模板v3.md  # 模板代码历史备份
+├── LICENSE                 # MIT 许可证（LaTeX 模板代码）
+├── README.md               # 本文件
+├── 理工科/
+│   ├── main.tex            # LaTeX 模板源文件（含格式说明注释）
+│   ├── main.pdf            # 编译效果预览
+│   ├── figures/            # 图片目录（放你的 .pdf / .png / .jpg）
+│   ├── word-template/      # 学校官方 Word 模板（理工科，2027届）
+│   └── docs/
+│       ├── 格式规范-理工科-2026修订版.md   # 格式规范 Markdown 整理稿
+│       ├── LaTeX速查手册.md               # 常用 LaTeX 命令速查
+│       └── 绵阳师范学院论文LaTeX模板v3.md  # 模板代码历史备份
+└── 文科艺术类/
+    ├── figures/
+    └── word-template/      # 学校官方 Word 模板（文科艺术类，2027届）
 ```
 
 ## 格式规范要点
@@ -79,7 +103,7 @@ xelatex main.tex   # 再编译一遍以生成目录和交叉引用
 | 公式   | 分章编号 (X-Y)，居中                 |
 | 参考文献 | 顺序编码制，引用为上标 \[X]              |
 
-完整规范见 [docs/格式规范-理工科-2026修订版.md](docs/格式规范-理工科-2026修订版.md)。
+完整规范见 [格式规范-理工科-2026修订版.md](理工科/docs/格式规范-理工科-2026修订版.md)。
 
 ## 常见问题
 
@@ -89,8 +113,8 @@ xelatex main.tex   # 再编译一遍以生成目录和交叉引用
 
 ## 许可证
 
-- 本仓库中的 **LaTeX 模板代码**（`main.tex`）采用 [MIT License](LICENSE) 授权
-- `word-template/` 中的官方 Word 模板及 `docs/` 中的格式规范整理稿，**版权归绵阳师范学院所有**，仅供校内师生学习参考使用
+- 本仓库中的 **LaTeX 模板代码**（`理工科/main.tex`）采用 [MIT License](LICENSE) 授权
+- 各学科目录下的 `word-template/` 中的官方 Word 模板及 `docs/` 中的格式规范整理稿，**版权归绵阳师范学院所有**，仅供校内师生学习参考使用
 - 本模板为非官方项目，与绵阳师范学院教务处无隶属关系
 
 ## 贡献
