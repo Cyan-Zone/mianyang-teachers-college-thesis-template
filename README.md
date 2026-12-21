@@ -19,11 +19,10 @@ Mianyang Teachers' College (MTC) undergraduate thesis LaTeX template.
 
 ---
 
-## 理工科模板使用说明
+## 效果预览
 
-### 效果预览
-
-编译效果见 [main.pdf](理工科/main.pdf)。
+- 理工科：[理工科/main.pdf](理工科/main.pdf)
+- 文科·艺术类：[文科艺术类/main.pdf](文科艺术类/main.pdf)
 
 ## 运行环境
 
@@ -40,7 +39,7 @@ Mianyang Teachers' College (MTC) undergraduate thesis LaTeX template.
 - **Windows**：宋体、黑体、楷体、Times New Roman 均为系统自带，开箱即用。
 - **Linux**（Ubuntu / Debian / Arch 等）：安装 `fandol`（思源黑体/宋体）或 `noto-fonts-cjk` 提供中文字体；西文字体可用 TeX Live 自带的 `TeX Gyre Termes` 替代 Times New Roman，若 `\setmainfont{Times New Roman}` 报错，请改为 `\setmainfont{TeX Gyre Termes}`。
 - **macOS**：系统默认无 SimSun / SimHei / KaiTi 这三个 PostScript 字体名，建议安装 Windows 字体包（`ttf-sim` 系列）或手动替换 `main.tex` 中的字体名为 macOS 对应字体（如 `Songti SC`、`Heiti SC`、`Kaiti SC`）。
-- **Overleaf**：Overleaf 环境下找不到 Times New Roman，**需将 [main.tex 第 14 行](理工科/main.tex#L14) 的 `\setmainfont{Times New Roman}` 改为 `\setmainfont{TeX Gyre Termes}`**，否则编译报错。
+- **Overleaf**：Overleaf 环境下找不到 Times New Roman，**需将 main.tex 第 14 行的 `\setmainfont{Times New Roman}` 改为 `\setmainfont{TeX Gyre Termes}`**（理工科与文科模板位置相同），否则编译报错。
 
 ### 推荐工具
 
@@ -59,7 +58,7 @@ xelatex main.tex   # 再编译一遍以生成目录和交叉引用
 
 ### 编写论文
 
-打开对应学科的 [main.tex](理工科/main.tex)，按注释提示替换以下内容：
+打开对应学科目录下的 `main.tex`（[理工科](理工科/main.tex) / [文科艺术类](文科艺术类/main.tex)），按注释提示替换以下内容：
 
 1. **封面**：题目、学院、专业、姓名、学号、指导教师、职称（文科）、论文工作时间
 2. **原创性声明 / 使用授权声明**：打印后手写签名
