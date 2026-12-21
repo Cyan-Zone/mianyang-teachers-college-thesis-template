@@ -25,6 +25,9 @@
 \usepackage{amssymb}
 \usepackage{fancyhdr}
 \usepackage{booktabs}
+% 三线表线宽：上下粗线 1.5 磅、中间细线 1 磅（官方规范数值）
+\setlength{\heavyrulewidth}{1.5pt}
+\setlength{\lightrulewidth}{1pt}
 \usepackage{hyperref}
 \usepackage[numbers, sort&compress, super]{natbib}
 \usepackage{enumerate}
@@ -80,6 +83,17 @@
 % 三级标题：居左无缩进，黑体小四号，1.5倍行距，段前段后0行
 \titleformat{\subsubsection}{\linespread{1.5}\selectfont\zihao{-4}\heiti}{\thesubsubsection}{1em}{}
 \titlespacing{\subsubsection}{0pt}{0pt}{0pt}
+
+% 四级标题：序号 (1) (2)……，居左无缩进，楷体小四号，1.5倍行距，段前段后0行
+\renewcommand{\theparagraph}{(\arabic{paragraph})}
+\makeatletter\@addtoreset{paragraph}{subsubsection}\makeatother
+\titleformat{\paragraph}[block]{\linespread{1.5}\selectfont\zihao{-4}\kaishu}{\theparagraph}{0.5em}{}
+\titlespacing{\paragraph}{0pt}{0.5\baselineskip}{0pt}
+
+% 五级标题：序号 ①②……，宋体加粗小四号居左无缩进，使用频率低，手动排版示例：
+% \noindent{\zihao{-4}\songti\bfseries ①五级标题}\quad 正文内容……
+
+\setcounter{secnumdepth}{4}
 
 % 每章另起一页
 \newcommand{\sectionbreak}{\clearpage}
@@ -334,6 +348,11 @@
 
 正文内容……
 
+\paragraph{四级标题示例}
+
+% 四级标题示例："(1) 四级标题示例"，楷体小四号居左无缩进
+正文内容……
+
 % ---- 图片示例 ----
 % 图居中，图与上方正文空一行，图名在图下方居中，黑体五号
 
@@ -347,12 +366,13 @@
 如图~\ref{fig:example} 所示……
 
 % ---- 表格示例 ----
-% 三线表，表名在表格上方居中，黑体五号
-
+% 三线表（上下粗线1.5磅、中间细线1磅已在导言区设置），表名在表格上方居中，黑体五号
+% 表内文字统一五号：宋体（数字/外文 Times New Roman），居中
 \begin{table}[htbp]
   \centering
   \caption{表格标题示例}
   \label{tab:example}
+  \zihao{5}
   \begin{tabular}{ccc}
     \toprule
     列1 & 列2 & 列3 \\
@@ -422,6 +442,13 @@
 \end{center}
 \vspace{12bp}
 
-附录内容。附录可放置冗长公式推导、原始数据、程序代码、调研材料、符号说明等辅助内容。
+% 附录内图表、公式单独编号（规范要求：例 图 A1、表 A2、式 (A-1)）
+% 启用方式：取消下面 5 行注释后，附录中的 figure/table/equation 自动采用 A 类编号
+% \setcounter{figure}{0}\setcounter{table}{0}\setcounter{equation}{0}
+% \renewcommand{\thefigure}{A\arabic{figure}}
+% \renewcommand{\thetable}{A\arabic{table}}
+% \renewcommand{\theequation}{A-\arabic{equation}}
+
+附录内容。附录可放置冗长公式推导、原始数据、程序代码、调研材料、符号说明等辅助内容。附录内图表、公式单独编号，格式与正文一致（如图 A1、表 A2、式 (A-1)）。
 
 \end{document}

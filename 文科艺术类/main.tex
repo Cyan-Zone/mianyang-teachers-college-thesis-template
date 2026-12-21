@@ -25,6 +25,9 @@
 \usepackage{amssymb}
 \usepackage{fancyhdr}
 \usepackage{booktabs}
+% 三线表线宽：上下粗线 1.5 磅、中间细线 1 磅（官方规范数值）
+\setlength{\heavyrulewidth}{1.5pt}
+\setlength{\lightrulewidth}{1pt}
 \usepackage{hyperref}
 \usepackage[numbers, sort&compress, super]{natbib}
 \usepackage{enumerate}
@@ -381,11 +384,13 @@
 如图~\ref{fig:example} 所示……
 
 % ---- 表格示例 ----
-% 三线表（上、下底为粗实线，中间为细实线），表名在表格上方居中，黑体五号
+% 三线表（上下粗线1.5磅、中间细线1磅已在导言区设置），表名在表格上方居中，黑体五号
+% 表内文字统一五号：宋体（数字/外文 Times New Roman），居中
 \begin{table}[htbp]
   \centering
   \caption{表格标题示例}
   \label{tab:example}
+  \zihao{5}
   \begin{tabular}{ccc}
     \toprule
     列1 & 列2 & 列3 \\
@@ -463,6 +468,13 @@
 \end{center}
 \vspace{12bp}
 
-附录内容。文科论文附录可放置：过于冗长的公式推导、辅助性数学工具或表格、重复性数据和图表、主要符号的意义和单位、调研报告、翻译部分有关说明等。
+% 附录内图表、公式单独编号（规范要求：例 图 A1、表 A2、式 (A-1)）
+% 启用方式：取消下面 5 行注释后，附录中的 figure/table/equation 自动采用 A 类编号
+% \setcounter{figure}{0}\setcounter{table}{0}\setcounter{equation}{0}
+% \renewcommand{\thefigure}{A\arabic{figure}}
+% \renewcommand{\thetable}{A\arabic{table}}
+% \renewcommand{\theequation}{A-\arabic{equation}}
+
+附录内容。文科论文附录可放置：过于冗长的公式推导、辅助性数学工具或表格、重复性数据和图表、主要符号的意义和单位、调研报告、翻译部分有关说明等。附录内图表、公式另行编号（如图 A1、表 A2）。
 
 \end{document}
