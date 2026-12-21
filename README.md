@@ -4,6 +4,8 @@ Mianyang Teachers' College (MTC) undergraduate thesis LaTeX template.
 
 依据绵阳师范学院官方格式规范编制的非官方 LaTeX 模板，供有 LaTeX 排版需求的同学使用。**提交前请以学校教务处发布的最新官方文件为准。**
 
+> 📌 官方文件发布页：[绵阳师范学院教务处 - 2027届本科毕业论文（设计）工作安排](https://jwc.mtc.edu.cn/info/1043/20700.htm)
+
 > ⚠️ 本模板由智能制造学院 2024 级同学制作并开源，严格对照学校 2027 届论文模板要求编制。学校后续如有更新，请以官方 Word 模板为准；如发现模板有偏差或可改进之处，欢迎提 Issue 或 PR 反馈。
 
 ## 学科入口
@@ -13,9 +15,7 @@ Mianyang Teachers' College (MTC) undergraduate thesis LaTeX template.
 | 学科方向 | 模板入口 | 官方 Word 模板 |
 | ------- | -------- | -------------- |
 | 理工科 | [理工科/main.tex](理工科/main.tex) | [理工科/word-template/](理工科/word-template/) |
-| 文科 · 艺术类 | 🔧 即将上线 | [文科艺术类/word-template/](文科艺术类/word-template/) |
-
-文科艺术类模板正在制作中，欢迎 Star 关注更新 🌟。
+| 文科 · 艺术类 | [文科艺术类/main.tex](文科艺术类/main.tex) | [文科艺术类/word-template/](文科艺术类/word-template/) |
 
 ---
 
@@ -49,34 +49,35 @@ Mianyang Teachers' College (MTC) undergraduate thesis LaTeX template.
 
 ## 使用方法
 
-### 编译
-
-在 `理工科/` 目录下执行：
+两个学科的模板编译方式相同，在自己学科目录下执行：
 
 ```bash
-cd 理工科
+cd 理工科        # 或 cd 文科艺术类
 xelatex main.tex
 xelatex main.tex   # 再编译一遍以生成目录和交叉引用
 ```
 
 ### 编写论文
 
-打开 [main.tex](理工科/main.tex)，按注释提示替换以下内容：
+打开对应学科的 [main.tex](理工科/main.tex)，按注释提示替换以下内容：
 
-1. **封面**：题目、学院、专业、姓名、学号、指导教师、论文工作时间
+1. **封面**：题目、学院、专业、姓名、学号、指导教师、职称（文科）、论文工作时间
 2. **原创性声明 / 使用授权声明**：打印后手写签名
 3. **中英文摘要**：题目、摘要内容、关键词
 4. **正文**：各章节内容，含图、表、公式、参考文献引用示例
-5. **参考文献**：在 `thebibliography` 环境中按规范格式录入
+5. **参考文献**：在 `thebibliography` 环境中按规范格式录入（文科不少于 15 篇，含外文不少于 1 篇）
 6. **结论、致谢、附录**：替换示例文字
 
-图片请放入 `理工科/figures/` 目录，使用 `\includegraphics{文件名}` 引用（无需写扩展名）。
+图片请放入对应学科的 `figures/` 目录，使用 `\includegraphics{文件名}` 引用（无需写扩展名）。
+
+> 理工科与文科模板的主要差异：章节编号体系（理工科「第1章/1.1/1.1.1」，文科「一、/（一）/1./（1）/①」）、封面字段（文科多「职称」）、参考文献数量要求。详见各自 docs/ 下的格式规范整理稿。
 
 ## 目录结构
 
 ```
 ├── LICENSE                 # MIT 许可证（LaTeX 模板代码）
 ├── README.md               # 本文件
+├── LaTeX速查手册.md         # 常用 LaTeX 命令速查（文理科通用）
 ├── 理工科/
 │   ├── main.tex            # LaTeX 模板源文件（含格式说明注释）
 │   ├── main.pdf            # 编译效果预览
@@ -84,11 +85,14 @@ xelatex main.tex   # 再编译一遍以生成目录和交叉引用
 │   ├── word-template/      # 学校官方 Word 模板（理工科，2027届）
 │   └── docs/
 │       ├── 格式规范-理工科-2026修订版.md   # 格式规范 Markdown 整理稿
-│       ├── LaTeX速查手册.md               # 常用 LaTeX 命令速查
 │       └── 绵阳师范学院论文LaTeX模板v3.md  # 模板代码历史备份
 └── 文科艺术类/
-    ├── figures/
-    └── word-template/      # 学校官方 Word 模板（文科艺术类，2027届）
+    ├── main.tex            # LaTeX 模板源文件（中文序号体系：一、/（一）/1.）
+    ├── main.pdf            # 编译效果预览
+    ├── figures/            # 图片目录
+    ├── word-template/      # 学校官方 Word 模板（文科艺术类，2027届）
+    └── docs/
+        └── 格式规范-文科艺术类-2027届.md   # 格式规范 Markdown 整理稿
 ```
 
 ## 格式规范要点

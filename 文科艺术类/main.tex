@@ -1,0 +1,468 @@
+% !TEX program = xelatex
+% ============================================================
+% 绵阳师范学院文科艺术类本科毕业论文（设计）LaTeX 模板
+% 依据《绵阳师范学院本科毕业设计（论文）模板 文科 艺术类（2027届）》官方 Word 模板编制
+% 编译方式：xelatex -> xelatex（连续编译两遍以生成目录和交叉引用）
+% ============================================================
+
+\documentclass[UTF8, 12pt, a4paper]{article}
+
+% ======================== 宏包加载 ========================
+\usepackage{ctex}
+\usepackage{array}
+\usepackage{newtxmath}
+\setmainfont{Times New Roman}
+\usepackage[final]{pdfpages}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\DeclareGraphicsExtensions{.pdf,.png,.jpg,.jpeg}
+\usepackage{caption}
+\usepackage{geometry}
+\usepackage{titlesec}
+\usepackage{titletoc}
+\usepackage{amsmath}
+\let\Bbbk\relax
+\usepackage{amssymb}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage[numbers, sort&compress, super]{natbib}
+\usepackage{enumerate}
+\usepackage{float}
+
+% ======================== 页面布局 ========================
+% 上3cm 下2.5cm 左2.5cm 右2.5cm 页眉1.5cm 页脚1.5cm
+\geometry{
+  a4paper,
+  top=3cm,
+  bottom=2.5cm,
+  left=2.5cm,
+  right=2.5cm,
+  headheight=14pt,
+  headsep=1cm,
+  footskip=1cm
+}
+
+% ======================== 段落设置 ========================
+% 首行缩进2字符，小四号宋体，多倍行距1.25，段前段后0
+\setlength{\parindent}{2em}
+\linespread{1.25}
+\setlength{\parskip}{0pt}
+
+% ======================== 页眉页脚 ========================
+% 页眉：宋体五号居中；页码：页脚居中 宋体小五号
+\pagestyle{fancy}
+\fancyhf{}
+\chead{\zihao{5}\songti 绵阳师范学院202X届本科毕业论文（设计）}
+\cfoot{\zihao{-5}\songti \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \cfoot{\zihao{-5}\songti \thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+\fancypagestyle{empty}{
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+% ======================== 章节编号体系 ========================
+% 文科规范：一级「一、」二级「（一）」三级「1.」四级「（1）」五级「①」
+% 一级：中文数字 + 顿号
+\renewcommand{\thesection}{\chinese{section}、}
+% 二级：全角括号 + 中文数字（独立定义，不继承一级编号）
+\renewcommand{\thesubsection}{（\chinese{subsection}）}
+% 三级：阿拉伯数字 + 点
+\renewcommand{\thesubsubsection}{\arabic{subsubsection}.}
+% 四级：全角括号 + 阿拉伯数字，在三级标题内复位
+\renewcommand{\theparagraph}{（\arabic{paragraph}）}
+\makeatletter\@addtoreset{paragraph}{subsubsection}\makeatother
+\setcounter{secnumdepth}{4}
+
+% ======================== 章节标题格式 ========================
+% 一级标题：黑体三号居中，1.5倍行距，段前0磅、段后12磅，每章另起一页
+\titleformat{\section}{\centering\linespread{1.5}\selectfont\zihao{3}\heiti}{\thesection}{0pt}{}
+\titlespacing{\section}{0pt}{0pt}{12bp}
+
+% 二级标题：黑体四号居左，缩进2字符，1.5倍行距，段前段后0
+\titleformat{\subsection}{\linespread{1.5}\selectfont\zihao{4}\heiti}{\thesubsection}{0.5em}{}
+\titlespacing{\subsection}{2\ccwd}{0pt}{0pt}
+
+% 三级标题：黑体小四号居左，缩进2字符，1.5倍行距，段前段后0
+\titleformat{\subsubsection}{\linespread{1.5}\selectfont\zihao{-4}\heiti}{\thesubsubsection}{0.5em}{}
+\titlespacing{\subsubsection}{2\ccwd}{0pt}{0pt}
+
+% 四级标题：楷体小四号居左，缩进2字符，1.5倍行距，段前段后0
+\titleformat{\paragraph}[block]{\linespread{1.5}\selectfont\zihao{-4}\kaishu}{\theparagraph}{0.5em}{}
+\titlespacing{\paragraph}{2\ccwd}{0.5\baselineskip}{0pt}
+
+% 每章另起一页
+\newcommand{\sectionbreak}{\clearpage}
+
+% ======================== 目录设置 ========================
+% "目 录"居中，宋体小二号加粗，段后12磅
+% 目录只显示三级标题（一、/（一）/1.），四级及以下不入目录；正文宋体小四号，1.25倍行距
+\setcounter{tocdepth}{3}
+
+\renewcommand{\contentsname}{%
+  \centerline{\zihao{-2}\songti\textbf{目\quad 录}}\vspace{12bp}%
+}
+
+\titlecontents{section}[0pt]
+{\zihao{-4}\songti \vspace{2pt}}
+{\contentspush{\thecontentslabel\hspace{0.5em}}}
+{}
+{\titlerule*[0.3pc]{.}\contentspage}
+
+\titlecontents{subsection}[2em]
+{\zihao{-4}\songti \vspace{2pt}}
+{\contentspush{\thecontentslabel\hspace{0.5em}}}
+{}
+{\titlerule*[0.3pc]{.}\contentspage}
+
+\titlecontents{subsubsection}[4em]
+{\zihao{-4}\songti \vspace{2pt}}
+{\contentspush{\thecontentslabel\hspace{0.5em}}}
+{}
+{\titlerule*[0.3pc]{.}\contentspage}
+
+% ======================== 图表标题设置 ========================
+% 规范要求：黑体五号，分章编号（章号为阿拉伯数字，如图1-2、表2-3）
+\DeclareCaptionFont{heiticaption}{\zihao{5}\heiti}
+
+% 图：图名位于图下方居中，黑体五号，编号格式 图 X-Y
+\renewcommand{\thefigure}{\arabic{section}-\arabic{figure}}
+\makeatletter\@addtoreset{figure}{section}\makeatother
+\captionsetup[figure]{
+  font=heiticaption,
+  labelfont=heiticaption,
+  labelsep=space,
+  format=hang,
+  justification=centering
+}
+\renewcommand{\figurename}{图}
+
+% 表：表名在表格上方居中，黑体五号，编号格式 表 X-Y
+\renewcommand{\thetable}{\arabic{section}-\arabic{table}}
+\makeatletter\@addtoreset{table}{section}\makeatother
+\captionsetup[table]{
+  font=heiticaption,
+  labelfont=heiticaption,
+  labelsep=space,
+  format=hang,
+  justification=centering
+}
+\renewcommand{\tablename}{表}
+
+% ======================== 公式编号 ========================
+% 分章编号，格式 (X-Y)，章号为阿拉伯数字
+\renewcommand{\theequation}{\arabic{section}-\arabic{equation}}
+\makeatletter\@addtoreset{equation}{section}\makeatother
+
+% ======================== 参考文献设置 ========================
+% 顺序编码制，natbib super 选项使 \cite 自动产生上标 [序号]
+% 文科规范：参考文献不少于15篇，其中外文文献不少于1篇；同一篇论文中不得混用两种著录体系
+\renewcommand\refname{\centerline{\zihao{3}\heiti 参考文献}}
+
+% ======================== 超链接设置 ========================
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=black
+}
+
+% ======================== 文档开始 ========================
+\begin{document}
+
+% ==================== 封面 ====================
+% 封面不加页眉，不编页码
+\thispagestyle{empty}
+
+\begin{titlepage}
+\begin{center}
+
+\vspace*{2cm}
+
+% 校名图片（替换为学校校徽/校名图片）
+% \includegraphics[width=10cm]{校名图片文件名}
+
+\vspace{1.5cm}
+
+{\zihao{1}\heiti 202X届本科毕业论文（设计）}
+
+\vspace{3cm}
+
+% 题目（黑体三号，数字外文 Times New Roman 三号）
+\begin{tabular}{>{\zihao{3}\heiti}r >{\centering\arraybackslash\zihao{3}\heiti}p{10cm}}
+题\quad 目 & 论文中文题目 \\[12pt]
+\end{tabular}
+
+\vspace{2cm}
+
+% 信息栏（黑体三号），文科模板含"职称"字段
+\begin{tabular}{>{\zihao{3}\heiti}r >{\centering\arraybackslash\zihao{3}\heiti}p{8cm}}
+学\quad\quad 院 & XX学院 \\[10pt]
+专\quad\quad 业 & XX专业 \\[10pt]
+学生姓名 & 张三 \\[10pt]
+学\quad\quad 号 & 20XXXXXXXXXX \\[10pt]
+指导教师 & 李四 \\[10pt]
+职\quad\quad 称 & 教授 \\[10pt]
+\end{tabular}
+
+\vspace{2cm}
+
+{\zihao{3}\heiti 论文工作时间：202X年12月——202X年5月}
+
+\end{center}
+\end{titlepage}
+
+% ==================== 原创性声明 ====================
+% 标题：黑体小二号居中，1.5倍行距，段后12磅
+% 正文：宋体四号，1.25倍行距
+\thispagestyle{empty}
+\begin{center}
+{\linespread{1.5}\selectfont\zihao{-2}\heiti 原创性声明\par}
+\end{center}
+
+\vspace{12bp}
+
+{\zihao{4}\songti
+\setlength{\parindent}{2em}
+
+本人郑重声明：所呈交的学位论文（设计）是本人在指导教师的指导下，按照学校有关规定，独立研究完成的。本人在毕业论文（设计）写作过程中恪守学术道德和学术规范，论文中凡引用他人已经发表或未发表的成果、数据、观点等，均已明确注明并详细列出有关文献的名称、作者、年份、刊物名称和出版文献的出版机构、出版地和版次等内容，除此均为本人观点。论文（设计）中不存在抄袭、剽窃他人学术成果和伪造篡改他人实验数据的情况。如有违规行为，我愿承担一切责任并接受学校处理。
+}
+
+\vspace{2\baselineskip}
+
+{\zihao{4}\songti 论文作者签名：\underline{\hspace{5cm}}\quad 日\quad 期：\underline{\hspace{5cm}}}
+
+% ==================== 使用授权声明 ====================
+\newpage
+\thispagestyle{empty}
+\begin{center}
+{\linespread{1.5}\selectfont\zihao{-2}\heiti 关于使用授权的声明\par}
+\end{center}
+
+\vspace{12bp}
+
+{\zihao{4}\songti
+\setlength{\parindent}{2em}
+
+本人在指导老师指导下所完成的毕业论文（设计）及相关的资料（包括图纸、试验记录、原始数据、实物照片、图片、录音带、设计手稿等），知识产权归属绵阳师范学院。本人完全了解绵阳师范学院有关保存、使用毕业论文（设计）的规定，本人授权绵阳师范学院可以将本毕业论文（设计）的全部或部分内容编入有关数据库进行检索，可以采用任何复制手段保存和汇编本毕业论文（设计）。如果发表相关成果，一定征得指导教师同意，且第一署名单位为绵阳师范学院。本人离校后使用毕业论文（设计）或与该论文直接相关的学术论文或成果时，第一署名单位仍然为绵阳师范学院。
+
+本毕业论文（设计）内容不涉及国家秘密、商业秘密及其他需要保密的内容，适用于上述授权。
+}
+
+\vspace{2\baselineskip}
+
+{\zihao{4}\songti 论文作者签名：\underline{\hspace{5cm}}\quad 日\quad 期：\underline{\hspace{5cm}}}
+
+\vspace{1\baselineskip}
+
+{\zihao{4}\songti 指导教师签名：\underline{\hspace{5cm}}\quad 日\quad 期：\underline{\hspace{5cm}}}
+
+% ==================== 中文摘要 ====================
+\newpage
+\setcounter{page}{1}
+\pagenumbering{Roman}
+\thispagestyle{fancy}
+
+% 题目页标题：黑体小二号居中，段后12磅
+\begin{center}
+{\zihao{-2}\heiti 绵阳师范学院本科毕业论文（设计）题目}
+\end{center}
+
+\vspace{12bp}
+
+% 学生/教师行：首行缩进14字符，楷体小四号，单倍行距，段后6磅
+{\zihao{-4}\kaishu
+\hspace{14\ccwd}学\quad\quad 生：张三\par\vspace{6bp}
+\hspace{14\ccwd}指导教师：李四\par\vspace{6bp}
+}
+
+\vspace{1\baselineskip}
+
+% 摘要：居左不缩进，黑体小四号；正文宋体小四号，1.25倍行距
+% 中文摘要篇幅以1页为限，字数400字左右
+\noindent{\zihao{-4}\heiti 摘要}：{\zihao{-4}\songti 摘要内容。摘要是对论文内容不加注释和评论的简短陈述，要求扼要说明研究工作的目的、主要材料和方法、研究结果、结论、科学意义或应用价值等，是一篇具有独立性和完整性的短文。摘要中不宜使用公式、图表以及非公知公用的符号和术语，不标注引用文献编号。}
+
+% 关键词：段前1行，黑体小四号；词条宋体小四号，中文分号间隔
+% 关键词一般列3～5个，不能与专业名称、研究方向重复，按词条外延层次从大到小排列
+\vspace{1\baselineskip}
+
+\noindent{\zihao{-4}\heiti 关键词}：{\zihao{-4}\songti 关键词一；关键词二；关键词三；关键词四；关键词五}
+
+% ==================== 英文摘要 ====================
+\newpage
+\thispagestyle{fancy}
+
+% 英文标题：Times New Roman 加粗小二号居中，段后12磅
+\begin{center}
+{\zihao{-2}\bfseries The Subject of Graduation Design (Thesis) of MNU}
+\end{center}
+
+\vspace{12bp}
+
+% Undergraduate/Supervisor：TNR 小四号，首行缩进14字符，段后6磅
+{\zihao{-4}\rmfamily
+\hspace{14\ccwd}Undergraduate: San Zhang\par\vspace{6bp}
+\hspace{14\ccwd}Supervisor: Si Li\par\vspace{6bp}
+}
+
+\vspace{1\baselineskip}
+
+% Abstract：TNR 加粗小四号居左；正文 TNR 小四号
+% 外文摘要用第三人称、现在时态编写，篇幅以1页为限，250个实词左右
+\noindent{\zihao{-4}\bfseries Abstract}: {\zihao{-4} English abstract content goes here. The abstract should correspond to the Chinese abstract and be written in third person, present tense.}
+
+% Key words：与摘要正文之间空一行，TNR 加粗小四号；词条 TNR 小四号，英文分号加1个空格间隔，末尾不加标点
+\vspace{1\baselineskip}
+
+\noindent{\zihao{-4}\bfseries Key words}: {\zihao{-4} keyword one; keyword two; keyword three; keyword four; keyword five}
+
+% ==================== 目录 ====================
+\newpage
+\thispagestyle{fancy}
+\tableofcontents
+\newpage
+
+% ==================== 正文 ====================
+% 正文从绪论开始，页码从1开始顺序编排
+\setcounter{page}{1}
+\pagenumbering{arabic}
+
+\section{绪\quad 论}
+
+% 一级标题示例："一、绪 论"，黑体三号居中，每章另起一页
+绪论应综合评述前人工作，说明论文撰写的目的、国内外研究现状及现实意义、对所研究问题的认识，并提出论文的中心论点等。该部分内容在正文中单独成章。
+
+\subsection{国内研究现状}
+
+% 二级标题示例："（一）国内研究现状"，黑体四号居左缩进2字符
+正文内容示例。正文统一首行缩进2字符，宋体小四号，多倍行距1.25，段前段后均为0。
+
+\subsection{国外研究现状}
+
+正文内容……
+
+\section{正文格式说明}
+
+正文是毕业论文（设计）的主体。人文社科类论文应包括对研究问题的论述和系统分析、比较研究、模型或方案设计、案例论证或实证分析、模型运行的结果或建议、改进措施等。
+
+\subsection{章节标题层级}
+
+\subsubsection{三级标题示例}
+
+% 三级标题示例："1.三级标题示例"，黑体小四号居左缩进2字符
+正文内容……
+
+\paragraph{四级标题示例}
+
+% 四级标题示例："（1）四级标题示例"，楷体小四号居左缩进2字符
+正文内容……
+
+% 五级标题：序号使用①②③……，宋体加粗小四号居左缩进2字符，手动排版示例：
+% {\noindent\hspace{2\ccwd}\zihao{-4}\songti\bfseries ①五级标题}\quad 正文内容……
+
+\subsection{图表格式说明}
+
+% ---- 图片示例 ----
+% 图居中，图与上方正文空一行，图名在图下方居中，黑体五号
+\begin{figure}[htbp]
+  \centering
+  % \includegraphics[width=0.7\textwidth]{示例图片}
+  \caption{图片标题示例}
+  \label{fig:example}
+\end{figure}
+
+如图~\ref{fig:example} 所示……
+
+% ---- 表格示例 ----
+% 三线表（上、下底为粗实线，中间为细实线），表名在表格上方居中，黑体五号
+\begin{table}[htbp]
+  \centering
+  \caption{表格标题示例}
+  \label{tab:example}
+  \begin{tabular}{ccc}
+    \toprule
+    列1 & 列2 & 列3 \\
+    \midrule
+    数据A & 数据B & 数据C \\
+    数据D & 数据E & 数据F \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+如表~\ref{tab:example} 所示……
+
+% ---- 公式示例 ----
+% 公式居中，编号居右顶边，分章编号
+\begin{equation}
+  a^2 + b^2 = c^2
+  \label{eq:example}
+\end{equation}
+
+如式~(\ref{eq:example}) 所示……
+
+% ---- 引用示例 ----
+% \cite 自动产生上标 [序号]
+正文中引用参考文献示例\cite{ref1}。多文献引用示例\cite{ref2,ref3}。
+
+% ==================== 结论 ====================
+% 结论无编号，手动加入目录
+\newpage
+\addcontentsline{toc}{section}{结\quad 论}
+\section*{结\quad 论}
+
+结论是理论分析和实验结果的逻辑发展，是整篇论文的归宿。结论必须完整、准确、鲜明，并突出与前人不同的新见解。
+
+% ==================== 参考文献 ====================
+\newpage
+\addcontentsline{toc}{section}{参考文献}
+
+% 参考文献正文：宋体五号，1.25倍行距
+% 文科规范：不少于15篇，其中外文不少于1篇；无特殊情况应挑选近3-5年文献
+\begin{thebibliography}{99}
+\zihao{5}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+
+\bibitem{ref1} 哈里森, 沃尔德伦. 经济数学与金融数学[M]. 谢远涛, 译. 北京: 中国人民大学出版社, 2012: 235-236.
+\bibitem{ref2} 陈登原. 国史旧闻: 第1卷[M]. 北京: 中华书局, 2000: 29.
+\bibitem{ref3} 白书农. 植物开花研究[M]//李承森. 植物科学进展. 北京: 高等教育出版社, 1998: 146-163.
+\bibitem{ref4} Bezděk A. Subfamily Cetoniinae [M]//Löbl I \& Löbl D. Catalogue of Palaearctic Coleoptera. Vol. 3. Leiden: Brill, 2016: 367-412.
+\bibitem{ref5} 袁训来, 陈哲, 肖书海, 等. 蓝田生物群: 一个认识多细胞生物起源和早期演化的新窗口[J]. 科学通报, 2012, 55(34): 3219.
+\bibitem{ref6} Wu L W, Chen M Y \& Li C L. Phylogenetic position and morphological polymorphism of the chafer, Clinterocera nigra (Coleoptera: Scarabaeidae: Cetoniinae) from Taiwan[J]. Mitochondrial DNA Part B, 2022, 7(8): 1513-1515.
+\bibitem{ref7} 贾东琴, 柯平. 面向数字素养的高校图书馆数字服务体系研究[C]//中国图书馆学会. 中国图书馆学会年会论文集: 2011年卷. 北京: 国家图书馆出版社, 2011: 45-52.
+\bibitem{ref8} 夏维鹏. 当前我国大学生就业问题研究[D]. 沈阳: 辽宁大学, 2014.
+\bibitem{ref9} 张凯军. 轨道火车及高速轨道火车紧急安全制动辅助装置: 中国, 201220158825.2[P]. 2012-04-05.
+\bibitem{ref10} 萧钰. 出版业信息化迈入快车道[EB/OL]. (2001-12-19)[2002-04-15]. http://www.creader.com/news/20011219/200112190019.html.
+
+\end{thebibliography}
+
+% ==================== 致谢 ====================
+\newpage
+\addcontentsline{toc}{section}{致\quad 谢}
+
+% 致谢标题：黑体三号居中，1.5倍行距，段后12磅；"致谢"之间隔1个空格（中文状态）
+\begin{center}
+{\zihao{3}\heiti 致\quad 谢}
+\end{center}
+\vspace{12bp}
+
+致谢是作者对论文的生成作过贡献的组织或个人予以感谢的文字记录，内容应客观、真实，语言宜诚恳、真挚、恰当。这部分内容不可省略。
+
+% ==================== 附录 ====================
+\newpage
+\addcontentsline{toc}{section}{附录A\quad 附录名称}
+
+% 附录标题：黑体三号居中，1.5倍行距，段后12磅；若无附录，删除此节
+\begin{center}
+{\zihao{3}\heiti 附录A\quad 附录名称}
+\end{center}
+\vspace{12bp}
+
+附录内容。文科论文附录可放置：过于冗长的公式推导、辅助性数学工具或表格、重复性数据和图表、主要符号的意义和单位、调研报告、翻译部分有关说明等。
+
+\end{document}
